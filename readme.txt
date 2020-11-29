@@ -3,8 +3,8 @@ Contributors: giuse
 Donate link:
 Tags: update cache, page cache
 Requires at least: 4.6
-Tested up to: 5.5
-Stable tag: 0.0.2
+Tested up to: 5.6
+Stable tag: 0.0.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -33,6 +33,9 @@ When you edit a single post or page, then click on the "Update Page Cache" butto
 
 
 == Changelog ==
+
+= 0.0.3 =
+* Improved: Cache updated via ajax instead of refreshing the page
 
 = 0.0.2 =
 * Fixed: Header already sent
