@@ -6,7 +6,7 @@ Text Domain: up-cache
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Domain Path: /languages/
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -34,6 +34,12 @@ if( is_admin() && isset( $_GET['post'] ) && absint( $_GET['post'] ) === intval( 
 				set_site_transient( 'eos_up_cache_'.sanitize_key( $_GET['post'] ),'false',30 );
 			}
 		}
+	}
+	
+	add_action( 'admin_head','eos_up_cache_inline_script' );
+	//Add inine script
+	function eos_up_cache_inline_script(){
+		if( !isset( $_GET['_up_cache_nonce']  ) ) return;
 		?>
 		<script>
 		(function(){
