@@ -4,7 +4,7 @@ Donate link:
 Tags: update cache, page cache
 Requires at least: 4.6
 Tested up to: 5.6
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -19,9 +19,14 @@ The actual version supports <a href="https://wordpress.org/plugins/w3-total-cach
 
 When you modify a page and save it, usually caching plugins automatically clear the cache of that page, but you need to visit again the page to generate again the cache.
 
-Update Page Cache adds a button on every single page, post and custom post type that you can click to automatically clear and regenerate the cache of that page.
+Update Page Cache adds a button on every single page, post and custom post type that you can click to automatically clear and regenerate the cache of that page. Be careful, you will not see the button if you have Fullscreen mode active.
 
-When you edit a single post or page, then click on the "Update Page Cache" button, and you will always have pages served by updated cache.
+When you edit a single page, if you click on the "Update Page Cache" button, the cache of that page will be automatically updated without the need to visit that page.
+
+In the main settings you can set for each post types if the plugin should automatically clear the page cache when that single post type is saved.
+
+You can also decide which page caches should be updated after saving a specific post type.
+In the example shown in the screenshot of the main settings, when a single blog post is saved Update Page Cache updates the cache of the blog page and homepage. When a contact form is saved, Update Page Cache updates the cache of the page Contact.
 
 
 == Installation ==
@@ -34,6 +39,10 @@ When you edit a single post or page, then click on the "Update Page Cache" butto
 
 == Changelog ==
 
+= 0.0.4 =
+* Added: settings to automatically update the cache of specific pages when specific single post types are saved
+* Added: settings to automatically update the cache of a single post if that single post is saved
+
 = 0.0.3 =
 * Improved: Cache updated via ajax instead of refreshing the page
 
@@ -42,3 +51,10 @@ When you edit a single post or page, then click on the "Update Page Cache" butto
 
 = 0.0.1 =
 * Initial release
+
+
+
+== Screenshots ==
+
+1. Main settings page
+2. "Update page cache" button added to single pages, posts and custom posts in the backend

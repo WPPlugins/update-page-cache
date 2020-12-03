@@ -6,7 +6,7 @@ Text Domain: up-cache
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Domain Path: /languages/
-Version: 0.0.3
+Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -21,46 +21,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-define( 'UPC_VERSION','0.0.3' );
+define( 'UPC_VERSION','0.0.4' );
 define( 'EOS_UPC_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 define( 'EOS_UPC_PLUGIN_URL',untrailingslashit( plugins_url( '', __FILE__ ) ) );
-if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && 'eos_upc_update_cache' === $_REQUEST['action'] ){
+if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_upc' ) ){
+	//Load file for plugin ajax activities
 	require EOS_UPC_PLUGIN_DIR.'/admin/upc-ajax.php';
 }
-if( is_admin() && isset( $_GET['post'] ) && absint( $_GET['post'] ) === intval( $_GET['post'] ) ){
-	add_action( 'admin_head','eos_up_cache_enqueue_script' );
-	//Add inine script
-	function eos_up_cache_enqueue_script(){
-		if( !isset( $_GET['action']  ) || 'edit' !== $_GET['action'] ) return;
-		?><style id="upc-css" type="text/css">#wp-admin-bar-eos-up-cache .dashicons:before{display:inline-block;margin-top:-11px;font-size:22px}#wp-admin-bar-eos-up-cache.upc-in-progress .dashicons:before{font-size:10px;padding:6px;background-size:22px 22px;background-position:center center;background-repeat:no-repeat;background-image:url(<?php echo EOS_UPC_PLUGIN_URL.'/assets/img/ajax-loader.gif'; ?>)}</style><?php
-		wp_enqueue_script( 'upc-admin',EOS_UPC_PLUGIN_URL.'/assets/js/upc-admin.js',array(),UPC_VERSION,true );
-		wp_localize_script( 'upc-admin','upc_js',array( 
-			'nonce' => wp_create_nonce( '_up_cache_nonce','_up_cache_nonce' ),
-			'post_id' => absint( $_GET['post'] ),
-			'ajax_url' => admin_url( 'admin-ajax.php' ),
-			'ajax_loader' => EOS_UPC_PLUGIN_URL.'/assets/img/ajax-loader.gif'
-		) );
-	}
-	
-	add_action( 'admin_notices','eos_up_cache_admin_notices' );
-	//Notification about the cache clearing attempt
-	function eos_up_cache_admin_notices(){
-		if( !eos_up_cache_check_supported_plugin() ){
-			?>
-			<div style="padding:20px" class="notice notice-warning is-dismissible"><?php esc_html__( 'You have no caching plugin that is supported by Update Page Cache.','eos-up-cache' ); ?></div>
-			<?php			
-		}
-	}
-	
-	add_action( 'admin_bar_menu','eos_up_cache_top_bar_button',40 );
-	// Add button to admin top bar
-	function eos_up_cache_top_bar_button( $wp_admin_bar ){
-		if( eos_up_cache_check_supported_plugin() && isset( $_GET['post'] ) && isset( $_GET['action'] ) && 'edit' === $_GET['action'] && current_user_can( 'edit_others_posts' ) ){
-			$wp_admin_bar->add_menu( array(
-				'id'    => 'eos-up-cache',
-				'title' => '<span style="cursor:pointer" title="'.esc_attr__( 'Clear and regenerate the cache for this page','eos-up-cache' ).'"><span class="dashicons dashicons-update" style="font-family:dashicons"></span> '.esc_html__( 'Update page cache','eos-up-cache' ).'</span>'
-			));
-		}
+if( is_admin() ){
+	require EOS_UPC_PLUGIN_DIR.'/admin/upc-admin.php';
+	if( isset( $_GET['post'] ) && absint( $_GET['post'] ) === intval( $_GET['post'] ) ){
+		require EOS_UPC_PLUGIN_DIR.'/admin/upc-admin-single.php';
 	}
 }
 
@@ -83,6 +54,24 @@ function eos_up_cache_flush_cache_by_id( $post_id ){
 		WPO_Page_Cache::delete_single_post_cache( $post_id );
 		$return = true;
 	}
+	if( function_exists( 'breeze_get_cache_base_path' ) ){
+		$url = get_the_permalink( $post_id );
+		foreach( array( 'guest_breeze_cache_desktop','guest_breeze_cache_tablet','guest_breeze_cache_mobile' ) as $arg ){
+			$file_name = add_query_arg( $arg,'',$url );
+			$file_name1 = md5( $file_name.'/index.gzip.html' ).'.php';
+			$file_name2 = md5( $file_name.'/index.html' ).'.php';
+			$blog_id = is_multisite() ? get_current_blog_id() : 0;
+			$path1 = breeze_get_cache_base_path( false,$blog_id ).md5( $url ).'/'.$file_name1;
+			$path2 = breeze_get_cache_base_path( false,$blog_id ).md5( $url ).'/'.$file_name2;
+			if( file_exists( $path1 ) ){
+				@unlink( $path1 );
+			}
+			if( file_exists( $path2 ) ){
+				@unlink( $path2 );
+			}
+		}
+		$return = true;
+	}
 	return $return;
 }
 
@@ -92,5 +81,26 @@ function eos_up_cache_check_supported_plugin(){
 		|| function_exists( 'wp_cache_post_change' )
 		|| function_exists( 'wpfc_clear_post_cache_by_id' )
 		|| function_exists( 'wpfc_clear_post_cache_by_id' )
-		|| class_exists( 'WPO_Page_Cache' );
+		|| class_exists( 'WPO_Page_Cache' )
+		|| function_exists( 'breeze_get_cache_base_path' );
+}
+
+//Return the plugin options array
+function eos_up_get_main_options_array(){
+	if( !is_multisite() ){
+		return get_option( 'eos_up_cache_main' );
+	}
+	else{
+		return get_blog_option( get_current_blog_id(),'eos_up_cache_main' );
+	}
+}
+
+//Update options in case of single or multisite installation.
+function eos_up_update_option( $option,$newvalue,$autoload = false ){
+	if( !is_multisite() ){
+		return update_option( $option,$newvalue,$autoload );
+	}
+	else{
+		return update_blog_option( get_current_blog_id(),$option,$newvalue );
+	}
 }
