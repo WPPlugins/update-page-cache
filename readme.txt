@@ -1,9 +1,9 @@
 === Update Page Cache ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
+Donate link:
 Tags: update cache, page cache
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 5.9
 Stable tag: 0.0.5
 Requires PHP: 5.6
 License: GPLv2 or later
@@ -34,12 +34,6 @@ In the example shown in the screenshot of the main settings, when a single blog 
 1. Upload the entire `update-page-cache` folder to the `/wp-content/plugins/` directory or install it using the usual installation button in the Plugins administration page.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 3. All done. Good job!
-
-
-== Backend Speed Optimization ==
-
-Is your dashboard slow? We optimize admin performance by improving queries and reducing plugin load.  
-Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization Service</a> for more information.
 
 
 
