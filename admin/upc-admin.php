@@ -60,7 +60,7 @@ function eos_upc_settings_do_page(){
 	}
 	wp_nonce_field( '_up_cache_setts_nonce','_up_cache_setts_nonce' );
 	$page_lists = array();
-	$dropdown_page = wp_dropdown_pages( array( 'echo' => false,'class' => 'upc-pages-list','show_option_none' => esc_attr__( 'Select page...','up-cache' ),'option_none_value' => 'false' ) );
+	$dropdown_page = wp_dropdown_pages( array( 'echo' => false,'name' => 'upc-pages-list-n','id' => 'upc-pages-list-n','class' => 'upc-pages-list','show_option_none' => esc_attr__( 'Select page...','up-cache' ),'option_none_value' => 'false' ) );
 	if( !eos_up_cache_check_supported_plugin() ){
 	?>
 	<div class="notice notice-warning is-dismissible" style="padding:20px;font-size:30px"><?php esc_html_e( 'Be careful! No caching plugin that is supported by Update Page Cache is active.','up-cache' ); ?></div>
@@ -95,7 +95,10 @@ function eos_upc_settings_do_page(){
 				</td>
 				<td>
 					<div class="upc-display-table">
-						<div><span><?php echo $dropdown_page; ?></span><span class="upc-add-page dashicons dashicons-plus-alt2" title="<?php esc_attr_e( 'Add page','up-cache' ); ?>" data-row="upc-row-<?php echo $post_type; ?>"></span></div>
+						<div>
+							<span id="upc-add-page-<?php echo $n; ?>" class="upc-add-page dashicons dashicons-plus-alt2" title="<?php esc_attr_e( 'Add page','up-cache' ); ?>" data-row="upc-row-<?php echo $post_type; ?>"></span>
+							<span><?php echo str_replace( 'upc-pages-list-n','upc-pages-list-'.$n,$dropdown_page ); ?></span>
+						</div>
 						<div class="upc-pages-<?php echo $post_type; ?> upc-selected-pages" data-id="<?php echo $post_type; ?>" data-post_type="<?php echo $post_type; ?>">
 						<?php if( isset( $pages[$post_type] ) && '' !== $pages[$post_type] ){ 
 						$ids = explode( ',',$pages[$post_type] );
@@ -167,3 +170,13 @@ function eos_upc_update_after_save( $post_id ) {
 		
 	}	
 }
+$plugin_basename = EOS_UPC_PLUGIN_BASE_NAME;
+add_filter( "plugin_action_links_$plugin_basename", 'eos_upc_plugin_add_settings_link' );
+//It adds a settings link to the action links in the plugins page
+function eos_upc_plugin_add_settings_link( $links ){
+    $settings_link = '<a class="eos-upc-setts" href="'.admin_url( 'admin.php?page=upc_settings' ).'">' . __( 'Settings','up-cache' ). '</a>';
+    array_push( $links, $settings_link );
+    $support_link = '<a class="eos-upc-help" href="https://wordpress.org/support/plugin/update-page-cache/" target="_blank" rel="noopener">' . __( 'Support','up-cache' ). '</a>';
+    array_push( $links, $support_link );
+  	return $links;
+}	

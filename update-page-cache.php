@@ -6,7 +6,7 @@ Text Domain: up-cache
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Domain Path: /languages/
-Version: 0.0.4
+Version: 0.0.5
 */
 /*  This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -21,9 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-define( 'UPC_VERSION','0.0.4' );
+define( 'UPC_VERSION','0.0.5' );
 define( 'EOS_UPC_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 define( 'EOS_UPC_PLUGIN_URL',untrailingslashit( plugins_url( '', __FILE__ ) ) );
+define( 'EOS_UPC_PLUGIN_BASE_NAME', untrailingslashit( plugin_basename( __FILE__ ) ) );
 if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_upc' ) ){
 	//Load file for plugin ajax activities
 	require EOS_UPC_PLUGIN_DIR.'/admin/upc-ajax.php';

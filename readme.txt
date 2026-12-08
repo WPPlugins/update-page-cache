@@ -1,10 +1,10 @@
 === Update Page Cache ===
 Contributors: giuse
-Donate link:
+Donate link: buymeacoffee.com/josem
 Tags: update cache, page cache
 Requires at least: 4.6
-Tested up to: 5.6
-Stable tag: 0.0.4
+Tested up to: 7.2
+Stable tag: 0.0.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -36,8 +36,18 @@ In the example shown in the screenshot of the main settings, when a single blog 
 3. All done. Good job!
 
 
+== Backend Speed Optimization ==
+
+Is your dashboard slow? We optimize admin performance by improving queries and reducing plugin load.  
+Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization Service</a> for more information.
+
+
 
 == Changelog ==
+
+= 0.0.5 =
+* Changed: pages added on dropdown list changes instead of clicking on the "+" button
+* Added: Settings and Support links in the plugins page
 
 = 0.0.4 =
 * Added: settings to automatically update the cache of specific pages when specific single post types are saved

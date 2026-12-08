@@ -1,6 +1,12 @@
 var add_pages = document.getElementsByClassName('upc-add-page'),
 	remove_pages = document.getElementsByClassName('upc-remove-page'),
-	rows = document.getElementsByClassName('upc-row-post_type');
+	rows = document.getElementsByClassName('upc-row-post_type'),
+	upc_lists = document.getElementsByClassName('upc-pages-list');
+for(var n=0;n<upc_lists.length;++n){
+	upc_lists[n].addEventListener('change',function(){
+		document.getElementById(this.id.replace('upc-pages-list','upc-add-page')).click();
+	});
+}
 document.getElementsByClassName('eos-up-save-btn')[0].addEventListener('click',function(){
 	var button = this,
 		data = {},
@@ -60,7 +66,7 @@ for(n=0;n<add_pages.length;++n){
 			selected_option = dropdown.options[dropdown.selectedIndex],
 			selected_value = selected_option.value,
 			selected_title = selected_option.text.replace(/\s+/g,' ').trim();
-		if(document.getElementsByClassName('upc-page-' + selected_value).length < 1){
+		if('false' !== selected_option.value && document.getElementsByClassName('upc-page-' + selected_value).length < 1){
 			pages_wrp.innerHTML += '<span id="upc-page-' + post_type + '-' + selected_value + '" class="upc-page-title" data-id="' + selected_value + '" class="upc-page-' + selected_value +'">' + selected_title + '<span class="upc-remove-page upc-remove-page-added dashicons dashicons-no-alt" data-post_type="' + post_type + '" data-id="' + selected_value + '"></span></span>';
 			dropdown.options[0].selected = true;
 		}
@@ -80,5 +86,7 @@ for(n=0;n<rows.length;++n){
 }
 function upc_remove_page(id,post_type){
 	var el = document.getElementById('upc-page-' + post_type + '-' + id);
-	el.parentNode.removeChild(el);
+	if(el){
+		el.parentNode.removeChild(el);
+	}
 }
